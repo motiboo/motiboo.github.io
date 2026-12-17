@@ -1,15 +1,230 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Mon portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prénom Nom – Psychomotricienne · Motiboo</title>
+<meta name="description" content="Portfolio de psychomotricienne, créatrice de Motiboo : livrets d'activités pour le développement de l'enfant de 0 à 6 ans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f3a4d; --muted:#51697a; --sky:#e3f1f7; --paper:#fbfdfe;
+  --sun:#f6c445; --leaf:#5ba88a; --lilac:#b9a7e8; --line:#cfe0e9;
+  --display:'Fredoka',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:1rem}
+p{max-width:62ch}
+
+/* En-tête */
+header{padding:1.2rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font-family:var(--display);font-size:1.4rem;text-decoration:none}
+nav{display:flex;gap:1.4rem}
+nav a{text-decoration:none;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{padding:3rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);margin-bottom:1.1rem}
+.hero p{color:var(--muted);font-size:1.15rem;margin-bottom:1.8rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--sun);border-color:var(--sun)}
+.btn.main:hover{background:#efb92a;border-color:#efb92a}
+.btn.alt:hover{background:var(--sky)}
+.cover{position:relative;aspect-ratio:3/4;max-width:340px;justify-self:center;width:100%}
+.cover::before,.cover::after{content:"";position:absolute;inset:0;border-radius:22px}
+.cover::before{background:var(--lilac);transform:rotate(-6deg)}
+.cover::after{background:var(--leaf);transform:rotate(4deg)}
+.cover div{position:absolute;inset:0;z-index:1;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:1.8rem;display:flex;flex-direction:column;justify-content:space-between}
+.cover b{font-family:var(--display);font-size:2.4rem}
+.cover span{color:var(--muted);font-size:.95rem}
+.cover .dots{display:flex;gap:.5rem}
+.cover .dots i{width:26px;height:26px;border-radius:50%;background:var(--sun)}
+.cover .dots i:nth-child(2){background:var(--leaf)}
+.cover .dots i:nth-child(3){background:var(--lilac)}
+
+/* Sections */
+section{padding:4rem 0}
+.tint{background:var(--sky)}
+.intro{color:var(--muted);margin-bottom:2rem}
+
+/* Visionneuse PDF */
+.viewer{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff}
+.viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 1.2rem;border-bottom:2px solid var(--ink);background:var(--sun);font-weight:700}
+.viewer-bar a{text-decoration:none;padding:.35rem .9rem;border-radius:999px;background:var(--ink);color:#fff}
+.viewer iframe{display:block;width:100%;height:min(80vh,720px);border:0}
+.viewer .fallback{padding:2rem;text-align:center}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
+.points div{background:#fff;border-radius:16px;padding:1.3rem;border:1px solid var(--line)}
+.points h3{font-size:1.15rem;margin-bottom:.4rem}
+.points p{font-size:.98rem;color:var(--muted)}
+
+/* À propos */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about ul{list-style:none;padding:0}
+.about li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.about li:last-child{border:0}
+
+/* Parcours (chronologie) */
+.timeline{list-style:none;padding:0;border-left:3px solid var(--leaf);margin-left:.4rem}
+.timeline li{position:relative;padding:0 0 1.8rem 1.6rem}
+.timeline li::before{content:"";position:absolute;left:-10px;top:.45rem;width:17px;height:17px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.timeline h3{font-size:1.2rem}
+.timeline small{display:block;color:var(--muted);margin-bottom:.3rem}
+.timeline p{font-size:.98rem}
+
+/* Contact */
+.contact{text-align:center}
+.contact p{margin:0 auto 1.6rem}
+.contact .btns{justify-content:center}
+footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media(max-width:800px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .points{grid-template-columns:1fr}
+  .cover{max-width:260px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <h1>Marie Dupont</h1>
-  <p>Développeuse web passionnée.</p>
-  <h2>Mes projets</h2>
-  <ul>
-    <li><a href="https://github.com/ton-pseudo/projet1">Projet 1</a></li>
-  </ul>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Prénom Nom</a>
+    <nav aria-label="Navigation principale">
+      <a href="#motiboo">Motiboo</a>
+      <a href="#apropos">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Accompagner les premiers pas de chaque enfant</h1>
+      <p>Je suis psychomotricienne diplômée. Avec Motiboo, je crée des livrets d'activités pour aider les parents à soutenir le développement de leur enfant, de 0 à 6 ans.</p>
+      <div class="btns">
+        <a class="btn main" href="#motiboo">Découvrir Motiboo</a>
+        <a class="btn alt" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="cover" aria-hidden="true">
+      <div>
+        <span>Livret d'activités · 0–6 ans</span>
+        <b>Motiboo</b>
+        <p class="dots"><i></i><i></i><i></i></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOTIBOO -->
+<section id="motiboo" class="tint">
+  <div class="wrap">
+    <h2>Motiboo, le projet</h2>
+    <p class="intro">Motiboo est un projet personnel né de mon travail auprès d'enfants. Il propose des supports et des livrets d'activités autour du développement psychomoteur, ainsi que des ressources pour accompagner les parents au quotidien.</p>
+
+    <div class="viewer">
+      <div class="viewer-bar">
+        <span>Exemple : livret Motiboo</span>
+        <a href="assets/motiboo-exemple.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+      </div>
+      <iframe src="assets/motiboo-exemple.pdf" title="Exemple de livret Motiboo en PDF">
+        <div class="fallback">Ton navigateur n'affiche pas le PDF. <a href="assets/motiboo-exemple.pdf">Télécharge-le ici</a>.</div>
+      </iframe>
+    </div>
+
+    <div class="points">
+      <div><h3>Pour les enfants</h3><p>Des activités simples de motricité, d'éveil sensoriel et de jeu, adaptées à chaque âge.</p></div>
+      <div><h3>Pour les parents</h3><p>Des repères clairs pour comprendre le développement de leur enfant et l'accompagner à la maison.</p></div>
+      <div><h3>Un regard de psychomotricienne</h3><p>Des contenus pensés à partir de mes expériences cliniques et de ma formation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="wrap about">
+    <div>
+      <h2>À propos de moi</h2>
+      <p>Diplômée de l'Institut Supérieur de Rééducation Psychomotrice (ISRP) à Boulogne-Billancourt, j'ai travaillé auprès d'enfants présentant des troubles du neurodéveloppement (TSA, TDAH, trisomie 21) et des handicaps sensoriels.</p>
+      <p style="margin-top:1rem">Mon mémoire porte sur la dépression maternelle en contexte de vulnérabilité périnatale et sur ses enjeux pour le développement du nourrisson. J'aime relier le terrain, la recherche et les familles.</p>
+    </div>
+    <div>
+      <h2>En quelques mots</h2>
+      <ul>
+        <li>Bilans et séances psychomoteurs (TSA, TDAH, TDC)</li>
+        <li>Accompagnement des parents et des enseignants</li>
+        <li>Garde d'enfants de 0 à 9 ans depuis 2020</li>
+        <li>Bénévole à l'association AEVE (Autisme Espoir vers l'École)</li>
+        <li>Scoutisme pendant 5 ans, piano, permis B</li>
+        <li>Membre actif du BDE de mon université</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours" class="tint">
+  <div class="wrap">
+    <h2>Mon parcours</h2>
+    <ol class="timeline">
+      <li>
+        <h3>Au pair à Calafell, Espagne</h3>
+        <small>2026–2027</small>
+        <p>Accompagnement d'un bébé de 7 mois dans ses acquisitions motrices, avec des activités d'éveil sensoriel et psychomoteur.</p>
+      </li>
+      <li>
+        <h3>Centre DIAPASON, Savigny-sur-Orge</h3>
+        <small>Février – juin 2026</small>
+        <p>Bilans psychomoteurs d'enfants avec suspicion de TSA ou de TDAH, et accompagnement des parents et des enseignants.</p>
+      </li>
+      <li>
+        <h3>SESSAD AVENIR – APEI, Sartrouville</h3>
+        <small>Septembre 2025 – juin 2026</small>
+        <p>Séances et bilans auprès d'enfants avec TSA, TDAH, trisomie 21 ou difficultés motrices. Médiations adaptées à chaque enfant.</p>
+      </li>
+      <li>
+        <h3>IME Entraide Union, Chevreuse</h3>
+        <small>Septembre 2024 – juin 2025</small>
+        <p>Séances individuelles auprès d'un patient avec un syndrome polymalformatif complexe et une surdité profonde, et accompagnement d'enfants avec déficiences visuelles et auditives.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Parlons-en</h2>
+    <p>Une question sur Motiboo ou envie de collaborer ? Écris-moi.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:ton.email@exemple.fr">Envoyer un e-mail</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 Prénom Nom</footer>
+
 </body>
 </html>
