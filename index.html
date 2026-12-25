@@ -78,6 +78,17 @@ nav a:hover{color:var(--coral)}
 .cloud{margin:2.5rem auto 0;max-width:480px;padding:1.5rem 1.8rem;border:3px solid var(--coral);border-radius:38px 52px 40px 56px / 50px 40px 54px 42px;text-align:center;background:var(--white)}
 .cloud b{display:block;color:#111;margin-bottom:.3rem}
 
+
+/* Visionneuse PDF */
+.reader{margin:2.2rem auto 0;max-width:560px;border:3px solid var(--green);border-radius:26px;background:var(--mint);box-shadow:10px 10px 0 var(--coral);overflow:hidden}
+.reader-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;background:var(--green);color:var(--white);font-weight:600}
+.reader-bar button{width:44px;height:44px;border-radius:50%;border:2px solid var(--white);background:transparent;color:var(--white);font-size:1.6rem;line-height:1;cursor:pointer}
+.reader-bar button:hover:not(:disabled){background:var(--coral);border-color:var(--coral);color:var(--green-d)}
+.reader-bar button:disabled{opacity:.35;cursor:default}
+.reader-page{padding:0}
+.reader canvas{display:block;width:100%;height:auto;background:var(--white)}
+.reader-msg{padding:1.5rem;text-align:center;margin:0 auto}
+
 /* À propos + parcours */
 .about{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem}
 .about p+p{margin-top:1rem}
@@ -141,7 +152,7 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
   <div class="wrap">
     <h1>Bienvenue</h1>
     <div class="hero-grid">
-      <div class="photo"><img src="assets/alix.jpg" alt="Portrait d'Alix Clochon"></div>
+      <div class="photo"><img src="assets/alix.png" alt="Portrait d'Alix Clochon"></div>
       <ul>
         <li>Alix Clochon</li>
         <li><strong>Psychomotricienne</strong> diplômée à l'ISRP</li>
@@ -182,23 +193,21 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
   </div>
 </section>
 
-<!-- EXEMPLES -->
+<!-- FICHE PDF -->
 <section class="sheets" id="fiches">
   <div class="wrap">
-    <h2>Extraits des fiches</h2>
-    <p>Deux pages d'une fiche Motiboo : la présentation, et un conseil aux parents sur les émotions des 2-4 ans.</p>
-    <div class="sheet-row">
-      <a class="sheet" href="assets/fiche-bienvenue.jpg" target="_blank" rel="noopener">
-        <img src="assets/fiche-bienvenue.jpg" alt="Page d'accueil d'une fiche Motiboo : présentation d'Alix et contenu de la fiche" loading="lazy">
-        <span>La page de bienvenue</span>
-      </a>
-      <a class="sheet" href="assets/fiche-conseils.jpg" target="_blank" rel="noopener">
-        <img src="assets/fiche-conseils.jpg" alt="Page Guide pour les parents : comprendre les crises de colère entre 2 et 4 ans" loading="lazy">
-        <span>Le guide pour les parents</span>
-      </a>
+    <h2>Feuilletez une fiche</h2>
+    <p>Voici une fiche complète : « Mon enfant fait des crises ! », pour les enfants de 2 à 4 ans. Elle réunit des conseils pour les parents et des activités pour comprendre et gérer les émotions.</p>
+    <div class="reader" id="reader">
+      <div class="reader-bar">
+        <button type="button" id="prev" aria-label="Page précédente">‹</button>
+        <span id="count" aria-live="polite">Chargement…</span>
+        <button type="button" id="next" aria-label="Page suivante">›</button>
+      </div>
+      <div class="reader-page"><canvas id="page" aria-label="Page de la fiche Motiboo"></canvas></div>
+      <p class="reader-msg" id="msg" hidden>L'aperçu ne s'affiche pas sur ce navigateur. Ouvre le PDF directement avec le bouton ci-dessous.</p>
     </div>
-    <div class="cloud"><b>Un peu d'humour</b>Chaque fiche garde une place pour une petite blague, parce qu'apprendre, c'est aussi rire.</div>
-    <p style="margin:2rem auto 0;text-align:center"><a class="cta" href="assets/motiboo-exemple.pdf" target="_blank" rel="noopener">Lire un exemple complet en PDF</a></p>
+    <p style="margin:1.8rem auto 0;text-align:center"><a class="cta" href="assets/MOTIBOO.pdf" target="_blank" rel="noopener">Ouvrir le PDF en grand</a></p>
   </div>
 </section>
 
@@ -247,5 +256,37 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
 </main>
 <footer>© 2026 Alix Clochon · Motiboo</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  var msg=document.getElementById('msg'), canvas=document.getElementById('page'),
+      count=document.getElementById('count'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  if(!window.pdfjsLib){fail();return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var doc=null,num=1,busy=false,queued=false;
+  function fail(){canvas.hidden=true;count.textContent='Fiche Motiboo';prev.hidden=next.hidden=true;msg.hidden=false}
+  function render(){
+    if(busy){queued=true;return}
+    busy=true;
+    doc.getPage(num).then(function(p){
+      var w=canvas.parentElement.clientWidth, dpr=window.devicePixelRatio||1;
+      var v0=p.getViewport({scale:1}), v=p.getViewport({scale:(w/v0.width)*dpr});
+      canvas.width=v.width;canvas.height=v.height;
+      return p.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;
+    }).then(function(){
+      busy=false;
+      count.textContent='Page '+num+' / '+doc.numPages;
+      prev.disabled=num<=1;next.disabled=num>=doc.numPages;
+      if(queued){queued=false;render()}
+    }).catch(function(){busy=false;fail()});
+  }
+  function go(d){var n=num+d;if(n<1||n>doc.numPages)return;num=n;render()}
+  prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+  document.getElementById('reader').addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(doc)render()},200)});
+  pdfjsLib.getDocument('assets/MOTIBOO.pdf').promise.then(function(d){doc=d;render()}).catch(fail);
+})();
+</script>
 </body>
 </html>
