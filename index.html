@@ -34,7 +34,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--green)}
 nav a:hover{color:var(--coral)}
-#lang{font:600 .85rem var(--body);padding:.15rem .8rem;border:2px solid var(--green);border-radius:999px;background:transparent;color:var(--green);cursor:pointer}
+#lang svg{width:21px;height:14px;border:1px solid #ccc}
+#lang{display:inline-flex;align-items:center;gap:.4rem;font:600 .85rem var(--body);padding:.15rem .8rem;border:2px solid var(--green);border-radius:999px;background:transparent;color:var(--green);cursor:pointer}
 #lang:hover{background:var(--green);color:var(--white)}
 
 /* Bandeaux : même respiration, courbe douce entre chacun */
@@ -150,7 +151,7 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
       <a href="#fiches">Les fiches</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
-      <button type="button" id="lang" aria-label="Ver en español">ES</button>
+      <button type="button" id="lang" aria-label="Ver en español"><svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg> ES</button>
     </nav>
   </div>
 </header>
@@ -364,13 +365,14 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
   function apply(lang){
     document.documentElement.lang=lang;
     items.forEach(function(i){i.set(lang==='es'?i.es:i.fr)});
-    btn.textContent=lang==='es'?'FR':'ES';
+    btn.innerHTML=lang==='es'?'<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#fff" d="M0 0h3v2H0z"/><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#ce1126" d="M2 0h1v2H2z"/></svg> FR':'<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg> ES';
+    document.title=lang==='es'?'Alix Clochon – Psicomotricista · Motiboo':'Alix Clochon – Psychomotricienne · Motiboo';
     btn.setAttribute('aria-label',lang==='es'?'Voir en français':'Ver en español');
     var c=document.getElementById('count');
     c.textContent=c.textContent.replace(/^(Page|Página)/,lang==='es'?'Página':'Page');
   }
   btn.onclick=function(){apply(document.documentElement.lang==='es'?'fr':'es')};
-  if(/[?&]lang=es/.test(location.search))apply('es');
+  apply(/[?&]lang=fr/.test(location.search)?'fr':'es');
 })();
 </script>
 </body>
