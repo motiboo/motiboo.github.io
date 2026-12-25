@@ -34,6 +34,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--green)}
 nav a:hover{color:var(--coral)}
+#lang{font:600 .85rem var(--body);padding:.15rem .8rem;border:2px solid var(--green);border-radius:999px;background:transparent;color:var(--green);cursor:pointer}
+#lang:hover{background:var(--green);color:var(--white)}
 
 /* Bandeaux : même respiration, courbe douce entre chacun */
 section{position:relative;isolation:isolate}
@@ -50,7 +52,7 @@ section{position:relative;isolation:isolate}
 .hero-main{display:grid;gap:clamp(1.5rem,4vw,3rem);align-items:center}
 .id{display:flex;gap:1.8rem;align-items:center}
 .photo{flex:none;width:180px;aspect-ratio:1;border:5px solid var(--green);border-radius:50%;overflow:hidden;background:var(--green)}
-.photo img{display:block;width:162%;max-width:none;height:auto;margin:-47% 0 0 -23.6%}
+.photo img{display:block;width:162%;max-width:none;height:auto;margin:-50% 0 0 -23.6%}
 .hero ul{padding-left:1.2rem;font-size:1.05rem;line-height:1.5}
 .hero li{margin-bottom:.45rem}
 .boo-zone{display:flex;justify-content:center;align-items:flex-end;gap:1.6rem}
@@ -148,6 +150,7 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
       <a href="#fiches">Les fiches</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
+      <button type="button" id="lang" aria-label="Ver en español">ES</button>
     </nav>
   </div>
 </header>
@@ -284,7 +287,7 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
       return p.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;
     }).then(function(){
       busy=false;
-      count.textContent='Page '+num+' / '+doc.numPages;
+      count.textContent=(document.documentElement.lang==='es'?'Página ':'Page ')+num+' / '+doc.numPages;
       prev.disabled=num<=1;next.disabled=num>=doc.numPages;
       if(queued){queued=false;render()}
     }).catch(function(){busy=false;fail()});
@@ -295,6 +298,79 @@ footer{background:var(--green-d);color:#c8dbd6;text-align:center;padding:1rem;fo
     if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(doc)render()},200)});
   pdfjsLib.getDocument('assets/MOTIBOO.pdf').promise.then(function(d){doc=d;render()}).catch(fail);
+})();
+</script>
+<script>
+/* Traductions : « texte français » : « texte espagnol » */
+(function(){
+  var ES={
+ "Les fiches": "Las fichas",
+ "À propos": "Sobre mí",
+ "Contact": "Contacto",
+ "Bienvenue": "Bienvenidos",
+ "Psychomotricienne": "Psicomotricista",
+ "diplômée à l'ISRP": "titulada por el ISRP",
+ "+ de 400 heures de stages (crèche, maternelle, IME, SESSAD)": "Más de 400 horas de prácticas (guardería, educación infantil, IME, SESSAD)",
+ "Conseils pour aider au bon développement de l'enfant": "Consejos para favorecer el buen desarrollo infantil",
+ "Il y a des exercices pour moi ?": "¿Hay ejercicios para mí?",
+ "Découvrir Motiboo": "Descubrir Motiboo",
+ "Voir mon parcours": "Ver mi trayectoria",
+ "Mon projet personnel": "Mi proyecto personal",
+ "Des fiches éducatives pour accompagner le développement de l'enfant de 0 à 6 ans.": "Fichas educativas para acompañar el desarrollo infantil de los 0 a los 6 años.",
+ "Nées de mon travail auprès d'enfants, ces fiches mêlent": "Nacidas de mi trabajo con niños, estas fichas combinan",
+ "conseils pour les parents": "consejos para padres",
+ "et": "y",
+ "activités psychomotrices": "actividades psicomotrices",
+ "à faire à la maison. Boo, le bébé mascotte, guide les petits (et les grands) de page en page.": "para hacer en casa. Boo, el bebé mascota, guía a pequeños (y mayores) página a página.",
+ "Pages dédiées aux parents": "Páginas dedicadas a los padres",
+ "3 activités pour les enfants": "3 actividades para los niños",
+ "Boo le bébé mascotte": "Boo, el bebé mascota",
+ "Feuilletez une fiche": "Hojea una ficha",
+ "Voici une fiche complète : « Mon enfant fait des crises ! », pour les enfants de 2 à 4 ans. Elle réunit des conseils pour les parents et des activités pour comprendre et gérer les émotions.": "Esta es una ficha completa (en francés): «Mon enfant fait des crises !» (¡Mi hijo tiene rabietas!), para niños de 2 a 4 años. Reúne consejos para padres y actividades para comprender y gestionar las emociones.",
+ "Ouvrir le PDF en grand": "Abrir el PDF (en francés)",
+ "L'aperçu ne s'affiche pas sur ce navigateur. Ouvrez le PDF avec le bouton « Ouvrir le PDF en grand ».": "La vista previa no se muestra en este navegador. Abre el PDF con el botón «Abrir el PDF (en francés)».",
+ "Diplômée de l'Institut Supérieur de Rééducation Psychomotrice (ISRP), j'ai accompagné des enfants avec des troubles du neurodéveloppement (TSA, TDAH, trisomie 21) et des handicaps sensoriels, en centre de diagnostic, en SESSAD et en IME.": "Titulada por el Institut Supérieur de Rééducation Psychomotrice (ISRP), he acompañado a niños con trastornos del neurodesarrollo (TEA, TDAH, síndrome de Down) y discapacidades sensoriales en un centro de diagnóstico, en SESSAD y en IME.",
+ "Mon mémoire porte sur la dépression maternelle en contexte de vulnérabilité périnatale et ses enjeux pour le développement du nourrisson.": "Mi trabajo de fin de estudios trata sobre la depresión materna en un contexto de vulnerabilidad perinatal y sus implicaciones para el desarrollo del bebé.",
+ "Bilans psychomoteurs": "Evaluaciones psicomotrices",
+ "Soutien aux parents": "Apoyo a padres",
+ "Adaptations en classe": "Adaptaciones en el aula",
+ "Garde d'enfants depuis 2020": "Cuidado de niños desde 2020",
+ "Permis B": "Carné de conducir B",
+ "Parcours": "Trayectoria",
+ "Au pair à Calafell (Espagne)": "Au pair en Calafell (España)",
+ "Accompagnement d'un bébé de 7 mois dans ses acquisitions motrices.": "Acompañamiento de un bebé de 7 meses en sus adquisiciones motrices.",
+ "Février – juin 2026": "Febrero – junio de 2026",
+ "Bilans d'enfants avec suspicion de TSA ou de TDAH, accompagnement des parents et des enseignants.": "Evaluaciones de niños con sospecha de TEA o TDAH, acompañamiento a padres y docentes.",
+ "Septembre 2025 – juin 2026": "Septiembre de 2025 – junio de 2026",
+ "Séances et bilans, médiations adaptées à chaque enfant.": "Sesiones y evaluaciones, con mediaciones adaptadas a cada niño.",
+ "Septembre 2024 – juin 2025": "Septiembre de 2024 – junio de 2025",
+ "Séances individuelles auprès d'enfants avec déficiences sensorielles et situations complexes.": "Sesiones individuales con niños con deficiencias sensoriales y situaciones complejas.",
+ "Bénévole à l'association AEVE (Autisme Espoir vers l'École).": "Voluntaria en la asociación AEVE (Autisme Espoir vers l'École).",
+ "Parlons-en": "Hablemos",
+ "Une question sur Motiboo, une idée de collaboration ? Écrivez-moi.": "¿Una pregunta sobre Motiboo o una idea de colaboración? Escríbeme.",
+ "Envoyer un e-mail": "Enviar un correo",
+ "Portrait d'Alix Clochon": "Retrato de Alix Clochon",
+ "Boo, le bébé mascotte de Motiboo, l'air surpris": "Boo, el bebé mascota de Motiboo, con cara de sorpresa",
+ "Boo, la mascotte, qui fait un clin d'œil": "Boo, la mascota, guiñando un ojo",
+ "Page précédente": "Página anterior",
+ "Page suivante": "Página siguiente"
+};
+  var btn=document.getElementById('lang'), items=[], n;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  function add(fr,set){var k=fr.replace(/\s+/g,' ').trim();if(ES[k])items.push({fr:fr,es:fr.replace(fr.trim(),ES[k]),set:set})}
+  while((n=w.nextNode()))(function(t){add(t.nodeValue,function(v){t.nodeValue=v})})(n);
+  document.querySelectorAll('[alt],[aria-label]').forEach(function(el){
+    ['alt','aria-label'].forEach(function(a){if(el.getAttribute(a))add(el.getAttribute(a),function(v){el.setAttribute(a,v)})})});
+  function apply(lang){
+    document.documentElement.lang=lang;
+    items.forEach(function(i){i.set(lang==='es'?i.es:i.fr)});
+    btn.textContent=lang==='es'?'FR':'ES';
+    btn.setAttribute('aria-label',lang==='es'?'Voir en français':'Ver en español');
+    var c=document.getElementById('count');
+    c.textContent=c.textContent.replace(/^(Page|Página)/,lang==='es'?'Página':'Page');
+  }
+  btn.onclick=function(){apply(document.documentElement.lang==='es'?'fr':'es')};
+  if(/[?&]lang=es/.test(location.search))apply('es');
 })();
 </script>
 </body>
